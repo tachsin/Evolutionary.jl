@@ -133,8 +133,8 @@ end
     BINX(Cr::Real=0.5)
 
 Returns a uniform (binomial) crossover function, see [Recombination Interface](@ref), function with the probability `Cr` [^2].
-The first offspring takes each gene of the first parent with the probability `Cr`, and the gene at a random position always;
-its other genes come from the second parent, and the second offspring takes the remaining genes.
+The first offspring takes the gene at a random position from the first parent, and each other gene from the first parent
+with the probability `Cr`; its remaining genes come from the second parent. The second offspring takes the complement.
 
 The crossover probability value must be in unit interval, ``Cr \\in [0,1]``.
 
@@ -149,7 +149,7 @@ function BINX(Cr::Real = 0.5)
         c2 = copy(v2)
         j = rand(rng, 1:l)
         for i in 1:l
-            if i != j && rand(rng) > Cr
+            if i != j && rand(rng) >= Cr
                 vswap!(c1, c2, i)
             end
         end
